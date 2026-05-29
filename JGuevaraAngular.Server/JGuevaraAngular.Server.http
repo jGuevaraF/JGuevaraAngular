@@ -1,0 +1,6 @@
+@JGuevaraAngular.Server_HostAddress = http://localhost:5192
+
+GET {{JGuevaraAngular.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

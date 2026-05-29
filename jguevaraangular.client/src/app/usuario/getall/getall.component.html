@@ -1,0 +1,39 @@
+<!--<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">-->
+
+
+<table>
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Quantity</th>
+      <th>Price</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let usuario of usuarios">
+      <td>{{usuario.nombre}}</td>
+      <td>{{usuario.apellidoPaterno}}</td>
+      <td>{{usuario.apellidoMaterno}}</td>
+      <td>
+        <a class="btn btn-danger">
+          <i class="bi bi-person-x"></i>
+        </a>
+      </td>
+
+      <td>
+        <a class="btn btn-warning" [routerLink]="['/usuarioForm', usuario.idUsuario]">
+          <i class="bi bi-person-x"></i>
+        </a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+<a [routerLink]="'/usuarioForm'" class="btn btn-success">Agregar Usuario</a>
+
+

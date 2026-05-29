@@ -1,0 +1,150 @@
+<form [formGroup]="form" (onsubmit)="Guardar()" >
+
+  <div class="row">
+
+    <!-- Datos personales -->
+    <div class="col-md-6">
+      <label>Nombre</label>
+
+      <input type="text"
+             class="form-control"
+             formControlName="nombre"
+             [class.is-invalid]="form.get('nombre')?.touched && form.get('nombre')?.invalid">
+
+      <div *ngIf="form.get('nombre')?.touched && form.get('nombre')?.invalid">
+
+        <small class="text-danger" *ngIf="form.get('nombre')?.errors?.['required']">
+          El nombre es obligatorio
+        </small>
+
+        <small class="text-danger" *ngIf="form.get('nombre')?.errors?.['minlength']">
+          El nombre debe tener al menos 3 caracteres
+        </small>
+
+        <small class="text-danger" *ngIf="form.get('nombre')?.errors?.['pattern']">
+          El nombre solo puede contener letras
+        </small>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-6">
+      <label>Apellido Paterno</label>
+      <input type="text" class="form-control" formControlName="apellidoPaterno"
+             [class.is-invalid]="form.get('apellidoPaterno')?.touched && form.get('apellidoPaterno')?.invalid">
+
+      <div *ngIf="form.get('apellidoPaterno')?.touched && form.get('apellidoPaterno')?.invalid">
+
+        <small class="text-danger" *ngIf="form.get('apellidoPaterno')?.errors?.['required']">
+          El apellido Paterno es obligatorio
+        </small>
+
+        <small class="text-danger" *ngIf="form.get('apellidoPaterno')?.errors?.['minlength']">
+          El apellido Paterno debe tener al menos 3 caracteres
+        </small>
+
+        <small class="text-danger" *ngIf="form.get('apellidoPaterno')?.errors?.['pattern']">
+          El apellido Paterno solo puede contener letras
+        </small>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-6">
+      <label>Apellido Materno</label>
+      <input type="text" class="form-control" formControlName="apellidoMaterno">
+    </div>
+
+    <div class="col-md-6">
+      <label>Email</label>
+      <input type="email" class="form-control" formControlName="email">
+    </div>
+
+    <div class="col-md-6">
+      <label>Teléfono</label>
+      <input type="text" class="form-control" formControlName="telefono">
+    </div>
+
+    <div class="col-md-6">
+      <label>Celular</label>
+      <input type="text" class="form-control" formControlName="celular">
+    </div>
+
+    <!-- Rol -->
+    <div class="col-md-6" formGroupName="rol">
+      <label>Rol</label>
+      <input type="number" class="form-control" formControlName="idRol">
+    </div>
+
+  </div>
+
+  <hr>
+
+  <!-- Dirección -->
+  <div formGroupName="direccion">
+    <h5>Dirección</h5>
+
+    <div class="row">
+      <div class="col-md-6">
+        <label>Calle</label>
+        <input type="text" class="form-control" formControlName="calle">
+      </div>
+
+      <div class="col-md-3">
+        <label>No. Exterior</label>
+        <input type="text" class="form-control" formControlName="numeroExterior">
+      </div>
+
+      <div class="col-md-3">
+        <label>No. Interior</label>
+        <input type="text" class="form-control" formControlName="numeroInterior">
+      </div>
+    </div>
+
+    <br>
+
+    <!-- Colonia -->
+    <div formGroupName="colonia">
+      <div class="row">
+
+        <div class="col-md-4">
+          <label>Colonia</label>
+          <input type="number" class="form-control" formControlName="idColonia">
+        </div>
+
+        <div class="col-md-4">
+          <label>Código Postal</label>
+          <input type="text" class="form-control" formControlName="codigoPostal">
+        </div>
+
+      </div>
+
+      <br>
+
+      <!-- Municipio -->
+      <div formGroupName="municipio">
+        <div class="row">
+
+          <div class="col-md-4">
+            <label>Municipio</label>
+            <input type="number" class="form-control" formControlName="idMunicipio">
+          </div>
+
+          <!-- Estado -->
+          <div class="col-md-4" formGroupName="estado">
+            <label>Estado</label>
+            <input type="number" class="form-control" formControlName="idEstado">
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <button type="submit" class="btn btn-success">Enviar</button>
+
+</form>

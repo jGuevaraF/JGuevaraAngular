@@ -1,0 +1,29 @@
+<div class="login-container">
+  <h2>Iniciar sesión</h2>
+
+  <form (ngSubmit)="login()">
+    <div>
+      <label>Correo</label>
+      <input type="email"
+             name="email"
+             [(ngModel)]="email"
+             placeholder="Ingresa tu correo" />
+    </div>
+
+    <div>
+      <label>Contraseña</label>
+      <input type="password"
+             name="password"
+             [(ngModel)]="password"
+             placeholder="Ingresa tu contraseña" />
+    </div>
+
+    <p *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </p>
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Ingresando...' : 'Ingresar' }}
+    </button>
+  </form>
+</div>

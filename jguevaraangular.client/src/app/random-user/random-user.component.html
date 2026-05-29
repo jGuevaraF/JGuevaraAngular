@@ -1,0 +1,13 @@
+<div *ngIf="user">
+  <img [src]="user.picture.large" alt="User Image">
+
+  <h2>
+    {{user.name.title}} {{user.name.first}} {{user.name.last}}
+  </h2>
+
+  <p>Email: {{user.email}}</p>
+  <p>Tel: {{user.phone}}</p>
+</div>
+
+
+<button (click)="getRandomUser()" class="btn">Generar otro usuario</button>
